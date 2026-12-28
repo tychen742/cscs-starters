@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance - Thistlewood</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1>Catalog performance</h1>
+<p class="muted">Times your catalog at the real size and at 100,000 synthetic items: 1,000 lookups by item ID and 20 keyword searches. Run it after each milestone that changes the catalog, and compare.</p>
+<form class="row" id="go"><button>Run timing</button></form>
+<div id="out"></div>
+<script>
+const out = document.getElementById("out");
+document.getElementById("go").addEventListener("submit", async e => {
+  e.preventDefault();
+  out.innerHTML = '<p class="muted">Running...</p>';
+  const r = await getJson("/api/perf");
+  if (!r.ok) { showProblem(out, r); return; }
+  let html = `<div class="scroll"><table><tr><th>Catalog</th><th class="num">Items</th><th>Implementation</th>
+    <th class="num">Build (ms)</th><th class="num">Per lookup (&micro;s)</th><th class="num">Per search (ms)</th></tr>`;
+  for (const m of r.data) {
+    html += `<tr><td>${escapeHtml(m.label)}</td><td class="num">${m.size.toLocaleString()}</td><td>${escapeHtml(m.implementation)}</td>
+      <td class="num">${m.buildMs}</td><td class="num">${m.microsecondsPerLookup}</td><td class="num">${m.msPerSearch}</td></tr>`;
+  }
+  out.innerHTML = html + "</table></div>";
+});
+</script>
+</main>
+</body>
+</html>

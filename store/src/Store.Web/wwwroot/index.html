@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search - Thistlewood</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1>Shop the catalog</h1>
+<p class="muted">Search item descriptions and brands, such as <em>gfci</em>, <em>paint</em>, or <em>Corvane</em>.</p>
+<form class="row" id="search">
+  <label>Keyword <input name="q" id="q" required></label>
+  <button>Search</button>
+</form>
+<div id="out"></div>
+<script>
+const out = document.getElementById("out");
+async function run(q) {
+  const r = await getJson("/api/search?q=" + encodeURIComponent(q));
+  if (!r.ok) { showProblem(out, r); return; }
+  const d = r.data;
+  let html = `<p class="muted">${d.total} matches (showing up to 50), from ${escapeHtml(d.source)}.</p>`;
+  html += `<div class="scroll"><table><tr><th>Item</th><th>Description</th><th>Brand</th><th class="num">Price</th></tr>`;
+  for (const p of d.results) {
+    const link = d.source.startsWith("M2") ? `/item.html?id=${encodeURIComponent(p.itemId)}`
+                                           : `/price.html?unitPrice=${encodeURIComponent(p.regularPrice)}`;
+    html += `<tr><td><a href="${link}">${escapeHtml(p.itemId)}</a></td><td>${escapeHtml(p.description)}</td>` +
+            `<td>${escapeHtml(p.brand)}</td><td class="num">${money(p.regularPrice)}</td></tr>`;
+  }
+  out.innerHTML = html + "</table></div>";
+}
+document.getElementById("search").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = document.getElementById("q").value;
+  history.replaceState(null, "", "?q=" + encodeURIComponent(q));
+  run(q);
+});
+const start = new URLSearchParams(location.search).get("q");
+if (start) { document.getElementById("q").value = start; run(start); }
+</script>
+</main>
+</body>
+</html>

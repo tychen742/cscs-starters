@@ -1,0 +1,19 @@
+# /etc/systemd/system/thistlewood-store.service
+# Runs the published store as the unprivileged "store" user on a local port.
+# Caddy (see Caddyfile) is the only program listening on ports 80 and 443.
+[Unit]
+Description=Thistlewood online store
+After=network.target
+
+[Service]
+User=store
+WorkingDirectory=/opt/thistlewood-store
+ExecStart=/opt/thistlewood-store/Store.Web --urls http://127.0.0.1:5000
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadOnlyPaths=/opt/thistlewood-store
+
+[Install]
+WantedBy=multi-user.target

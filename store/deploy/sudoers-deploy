@@ -1,0 +1,3 @@
+# /etc/sudoers.d/deploy  (edit with: sudo visudo -f /etc/sudoers.d/deploy)
+# Lets the GitHub Actions deploy user restart the store and nothing else.
+deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart thistlewood-store

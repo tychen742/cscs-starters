@@ -1,0 +1,5 @@
+# /etc/caddy/Caddyfile
+# Replace the address with your own name; Caddy gets the HTTPS certificate automatically.
+name.store.example.edu {
+    reverse_proxy 127.0.0.1:5000
+}

@@ -1,0 +1,5 @@
+{
+  "dotnet.defaultSolution": "store/ThistlewoodStore.slnx",
+  "files.trimTrailingWhitespace": true,
+  "editor.formatOnSave": false
+}

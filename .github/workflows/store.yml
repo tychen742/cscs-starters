@@ -1,0 +1,69 @@
+name: Store
+
+# Runs when a push to main changes the store. Lab work does not start it.
+# It tests the milestones listed in store/MILESTONES. When they pass and the deploy
+# settings exist, the store is published to your VPS.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'store/**'
+      - '.github/workflows/store.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: store
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build
+        run: dotnet build ThistlewoodStore.slnx
+
+      - name: Test the assigned milestones
+        id: tests
+        run: |
+          filter=$(tr -d '\r' < MILESTONES | grep -E '^M[0-9]+$' | sed 's/^/Milestone=/' | paste -sd '|' - || true)
+          if [ -z "$filter" ]; then
+            echo "No milestones listed yet. Add M0 to store/MILESTONES when you start it."
+            exit 0
+          fi
+          echo "Running tests for: $filter"
+          dotnet test ThistlewoodStore.slnx --filter "$filter"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publish for Linux
+        if: steps.tests.outputs.ready == 'true'
+        run: dotnet publish src/Store.Web -c Release -r linux-x64 --self-contained true -o publish
+
+      - name: Deploy to the VPS
+        if: steps.tests.outputs.ready == 'true'
+        env:
+          KEY: ${{ secrets.DEPLOY_KEY }}
+          HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+        run: |
+          if [ -z "$KEY" ] || [ -z "$HOST" ] || [ -z "$DEPLOY_USER" ]; then
+            echo "No deploy settings yet (DEPLOY_KEY secret, DEPLOY_HOST and DEPLOY_USER variables). Skipping deployment until M5."
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+          rsync -az --delete -e "ssh -i ~/.ssh/deploy_key" publish/ "$DEPLOY_USER@$HOST:/opt/thistlewood-store/"
+          ssh -i ~/.ssh/deploy_key "$DEPLOY_USER@$HOST" "sudo systemctl restart thistlewood-store"

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data report - Thistlewood</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1>Item file report</h1>
+<p class="muted">Lines your M1 loader accepted and rejected from <code>data/items.txt</code>.</p>
+<div id="out"></div>
+<script>
+const out = document.getElementById("out");
+(async () => {
+  const r = await getJson("/api/report");
+  if (!r.ok) { showProblem(out, r); return; }
+  const d = r.data;
+  let html = `<p><strong>${d.accepted}</strong> accepted, <strong>${d.rejectedCount}</strong> rejected.</p><table><tr><th>Rejected line</th></tr>`;
+  for (const line of d.rejected) html += `<tr><td>${escapeHtml(line)}</td></tr>`;
+  out.innerHTML = html + "</table>";
+})();
+</script>
+</main>
+</body>
+</html>

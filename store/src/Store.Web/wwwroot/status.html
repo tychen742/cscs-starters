@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status - Thistlewood</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1>Milestone status</h1>
+<p class="muted">Built means the code runs; your tests decide whether it is correct. Run <code>dotnet test</code>.</p>
+<div id="out"></div>
+<script>
+const out = document.getElementById("out");
+(async () => {
+  const r = await getJson("/api/status");
+  if (!r.ok) { showProblem(out, r); return; }
+  let html = `<div class="scroll"><table><tr><th>Milestone</th><th>Chapters</th><th>What it adds</th><th>State</th></tr>`;
+  for (const m of r.data) {
+    const cls = "state-" + m.state.replace(" ", "");
+    html += `<tr><td>${m.id}</td><td>${m.chapters}</td><td>${escapeHtml(m.title)}` +
+            (m.detail ? `<br><span class="muted">${escapeHtml(m.detail)}</span>` : "") +
+            `</td><td class="${cls}">${m.state}</td></tr>`;
+  }
+  out.innerHTML = html + "</table></div>";
+})();
+</script>
+</main>
+</body>
+</html>

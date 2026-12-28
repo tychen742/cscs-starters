@@ -1,0 +1,11 @@
+{
+  "name": "CSCS course work",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:10.0",
+  "forwardPorts": [5080],
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-dotnettools.csdevkit"]
+    }
+  },
+  "postCreateCommand": "dotnet restore store/ThistlewoodStore.slnx"
+}
