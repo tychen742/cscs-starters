@@ -4,11 +4,10 @@ class Program
 {
     static void Main()
     {
-        int[] arrival = { 120, 85, 230 };
-        int[] report = arrival;
-        Array.Sort(report);
-        Console.WriteLine($"Index: {Array.BinarySearch(report, 120)}");
-        Console.WriteLine($"Arrival first: {arrival[0]}");
+        int[] sales = { 150, 90, 130, 90 };
+        // Your code starts here.
+        // TODO: complete this step.
+        // Your code ends here.
     }
 
 }

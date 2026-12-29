@@ -4,10 +4,16 @@ class Program
 {
     static void Main()
     {
-        int[,] sales = { { 10, 20, 30 }, { 40, 50, 60 } };
-        // Your code starts here.
-        // TODO: complete this step.
-        // Your code ends here.
+        int[,] sales = { { 10, 20 }, { 30, 40 } };
+        int total = 0;
+        for (int row = 0; row < sales.GetLength(0); row++)
+        {
+            for (int col = 0; col < sales.GetLength(1); col++)
+            {
+                total += sales[row, col];
+            }
+            Console.WriteLine($"Branch {row}: {total}");
+        }
     }
 
 }

@@ -1,4 +1,3 @@
-// Exercise: Add a useful appointment time
 using System;
 
 class Program
@@ -6,8 +5,8 @@ class Program
     static void Main()
     {
         // Your code starts here.
-        // TODO: complete the requested message.
+        // TODO: complete this step.
         // Your code ends here.
-        Console.WriteLine("End of reminder.");
     }
+
 }

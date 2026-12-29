@@ -1,25 +1,39 @@
-// Exercise: Read a week of sales
 using System;
 
 class Program
 {
     static void Main()
     {
-        // Your code ends here.
-        int[] week = ReadInts("Sales for day", 3);
-        PrintSales("Entered:", week);
-        PrintSales("None:", ReadInts("Unused", 0));
+        string[] days = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+        int[] downtown = { 1200, 950, 1100, 1300, 1650, 2100, 1800 };
+
+        int total = Total(downtown);
+        double average = (double)total / downtown.Length;
+        int low = LowestDay(downtown);
+
+        Console.WriteLine($"Weekly total: {total}");
+        Console.WriteLine($"Daily average: {average:F2}");
+        Console.WriteLine($"Lowest day: {days[low]} ({downtown[low]})");
     }
 
-    // Sample input: 120 | abc | 340 | 95
-
-    static void PrintSales(string label, int[] sales)
+    // Return the sum of all values in sales.
+    static int Total(int[] sales)
     {
-        Console.Write(label);
-        foreach (int amount in sales) Console.Write(" " + amount);
-        Console.WriteLine();
+        // Your code starts here.
+
+        return 0; // replace this line
+
+        // Your code ends here.
     }
 
-    // Your code starts here.
-    static int[] ReadInts(string prompt, int n) { return new int[n]; }
+    // Return the index of the smallest value in sales.
+    // Assume sales contains at least one value.
+    static int LowestDay(int[] sales)
+    {
+        // Your code starts here.
+
+        return 0; // replace this line
+
+        // Your code ends here.
+    }
 }

@@ -4,7 +4,7 @@ class Program
 {
     static void Main()
     {
-        int[] sales = { 150, 90, 130, 90 };
+        int[,] sales = { { 10, 20, 30 }, { 40, 50, 60 } };
         // Your code starts here.
         // TODO: complete this step.
         // Your code ends here.

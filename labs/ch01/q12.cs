@@ -1,10 +1,13 @@
+// Exercise: Prepare the final reminder
 using System;
 
 class Program
 {
     static void Main()
     {
-        // Console.WriteLine("Your appointment is at 10:30.")
+        // Your code starts here.
+        // TODO: complete the requested message.
+        // Your code ends here.
+        Console.WriteLine("End of reminder.");
     }
-
 }

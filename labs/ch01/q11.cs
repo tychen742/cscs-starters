@@ -4,9 +4,7 @@ class Program
 {
     static void Main()
     {
-        // Your code starts here.
-        // TODO: complete this step.
-        // Your code ends here.
+        // Console.WriteLine("Your appointment is at 10:30.")
     }
 
 }
